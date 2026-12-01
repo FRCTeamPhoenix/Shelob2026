@@ -1,4 +1,4 @@
-// Copyright (c) 2025 Team 2342
+// Copyright (c) 2026 Team 2342
 // https://github.com/FRCTeamPhoenix
 //
 // This source code is licensed under the MIT License.
@@ -7,13 +7,11 @@
 package org.team2342.frc;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import org.team2342.frc.Constants.OperatorConstants;
 import org.team2342.frc.commands.Autos;
-import org.team2342.lib.motors.MotorConfig;
-import org.team2342.lib.motors.dumb.DumbMotorIOTalonSRX;
+
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
