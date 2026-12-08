@@ -6,12 +6,25 @@
 
 package org.team2342.frc;
 
+import edu.wpi.first.wpilibj.Alert;
+import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
-import org.team2342.frc.Constants.OperatorConstants;
-import org.team2342.frc.commands.Autos;
+import edu.wpi.first.wpilibj2.command.Commands;
+import org.team2342.lib.util.EnhancedXboxController;
 
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+
+import edu.wpi.first.wpilibj2.command.button.Trigger;
+
+import org.team2342.frc.Constants.CANConstants;
+import org.team2342.frc.Constants.DriveConstants;
+import org.team2342.frc.commands.Autos;
+import org.team2342.frc.subsystems.Drive;
+import org.team2342.frc.subsystems.Intake;
+import org.team2342.frc.subsystems.Shooter;
+import org.team2342.lib.motors.MotorConfig;
+import org.team2342.lib.motors.dumb.DumbMotorIOSparkMax;
+import org.team2342.lib.motors.dumb.DumbMotorIOTalonSRX;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -19,32 +32,35 @@ import org.team2342.frc.commands.Autos;
  * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
  * subsystems, commands, and trigger mappings) should be declared here.
  */
+
 public class RobotContainer {
-  // The robot's subsystems and commands are defined here...
+  private final Drive drive;
+  private final Shooter shooter; //= new Shooter(new DumbMotorIOTalonSRX(5, new MotorConfig()), new DumbMotorIOTalonSRX(6, new MotorConfig().withMotorInverted(true)));
+  
 
+  private final EnhancedXboxController driverController =
+      new EnhancedXboxController(0, DriveConstants.CONTROLLER_DEADBAND);
 
-  // Replace with CommandPS4Controller or CommandJoystick if needed
-  private final CommandXboxController m_driverController =
-      new CommandXboxController(OperatorConstants.kDriverControllerPort);
-
-  /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
-    // Configure the trigger bindings
+    drive = new Drive(
+      new DumbMotorIOSparkMax(CANConstants.FRONT_LEFT_MOTOR, new MotorConfig(), MotorType.kBrushed), 
+      new DumbMotorIOSparkMax(CANConstants.BACK_LEFT_MOTOR, new MotorConfig(), MotorType.kBrushed), 
+      new DumbMotorIOSparkMax(CANConstants.FRONT_RIGHT_MOTOR, new MotorConfig(), MotorType.kBrushed), 
+      new DumbMotorIOSparkMax(CANConstants.BACK_RIGHT_MOTOR, new MotorConfig(), MotorType.kBrushed));
+
+    shooter = new Shooter(
+      new DumbMotorIOSparkMax(CANConstants.SHOOTER_RIGHT_MOTOR, new MotorConfig(), MotorType.kBrushed),
+      new DumbMotorIOSparkMax(CANConstants.SHOOTER_LEFT_MOTOR, new MotorConfig().withMotorInverted(true), MotorType.kBrushed)
+    );
+
     configureBindings();
   }
 
-  /**
-   * Use this method to define your trigger->command mappings. Triggers can be created via the
-   * {@link Trigger#Trigger(java.util.function.BooleanSupplier)} constructor with an arbitrary
-   * predicate, or via the named factories in {@link
-   * edu.wpi.first.wpilibj2.command.button.CommandGenericHID}'s subclasses for {@link
-   * CommandXboxController Xbox}/{@link edu.wpi.first.wpilibj2.command.button.CommandPS4Controller
-   * PS4} controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
-   * joysticks}.
-   */
   private void configureBindings() {
-    // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
-    // cancelling on release.
+    drive.setDefaultCommand(drive.arcadeDriveCommand(() -> driverController.getRightX(), () -> driverController.getLeftY()));
+    driverController.rightTrigger().whileTrue(shooter.shoot()).onFalse(shooter.stop());
+    // driverController.rightTrigger().whileTrue(shooter.shoot().alongWith(Commands.waitSeconds(1).andThen(intake.in(12)))).onFalse(shooter.stop());
+    // driverController.leftTrigger().whileTrue(intake.in(8)).onFalse(intake.stopIntake());
   }
 
   /**
@@ -52,8 +68,8 @@ public class RobotContainer {
    *
    * @return the command to run in autonomous
    */
-  public Command getAutonomousCommand() {
-    // An example command will be run in autonomous
-    return Autos.exampleAuto(null);
-  }
+  // public Command getAutonomousCommand() {
+  //   // An example command will be run in autonomous
+  //   return Autos.autoSequence(drive, shooter, intake);
+  // }
 }

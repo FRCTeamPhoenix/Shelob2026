@@ -15,8 +15,6 @@ public class Shooter extends SubsystemBase {
   private final DumbMotorIO motorRight;
   private final DumbMotorIO motorLeft;
 
-
-
   public Shooter(DumbMotorIO motorRight, DumbMotorIO motorLeft) {
     this.motorRight = motorRight;
     this.motorLeft = motorLeft;

@@ -15,8 +15,19 @@ package org.team2342.frc;
  * constants are needed, to reduce verbosity.
  */
 public final class Constants {
-  public static class OperatorConstants {
-    public static final int kDriverControllerPort = 0;
+  public static final class DriveConstants{
+    public static final double CONTROLLER_DEADBAND = 0.1;
+
+  }
+
+  public static final class CANConstants{
+    public static final int FRONT_LEFT_MOTOR = 2;
+    public static final int BACK_LEFT_MOTOR = 4;
+    public static final int FRONT_RIGHT_MOTOR = 1;
+    public static final int BACK_RIGHT_MOTOR = 3;
+
+    public static final int SHOOTER_LEFT_MOTOR = 6;
+    public static final int SHOOTER_RIGHT_MOTOR = 5;
   }
 }
 

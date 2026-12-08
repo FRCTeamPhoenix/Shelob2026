@@ -10,10 +10,8 @@ import java.util.function.DoubleSupplier;
 
 import org.team2342.lib.motors.dumb.DumbMotorIO;
 
-import edu.wpi.first.hal.HAL;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Drive extends SubsystemBase {

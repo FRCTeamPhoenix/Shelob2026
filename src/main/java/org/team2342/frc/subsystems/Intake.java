@@ -9,7 +9,6 @@ package org.team2342.frc.subsystems;
 import org.team2342.lib.motors.dumb.DumbMotorIO;
 
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -19,14 +18,15 @@ public class Intake extends SubsystemBase {
     public Intake(DumbMotorIO motor) {
         this.motor = motor;
 
-        setDefaultCommand(intakeCommand(0.0));
+        setDefaultCommand(in(0.0));
     }
 
     public void runIntake(double voltage){
         voltage = MathUtil.clamp(voltage, -12, 12);
         motor.runVoltage(voltage);
     }
-    public Command intakeCommand(double voltage){
+
+    public Command in(double voltage){
         return run(()-> runIntake(voltage));
     }
 
@@ -34,4 +34,4 @@ public class Intake extends SubsystemBase {
         return runOnce(()-> runIntake(0));
     }
 
-    }
+}
