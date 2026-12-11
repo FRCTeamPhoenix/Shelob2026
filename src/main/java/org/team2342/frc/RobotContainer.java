@@ -24,7 +24,6 @@ import org.team2342.frc.subsystems.Intake;
 import org.team2342.frc.subsystems.Shooter;
 import org.team2342.lib.motors.MotorConfig;
 import org.team2342.lib.motors.dumb.DumbMotorIOSparkMax;
-import org.team2342.lib.motors.dumb.DumbMotorIOTalonSRX;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a

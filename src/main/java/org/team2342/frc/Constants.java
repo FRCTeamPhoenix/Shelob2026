@@ -21,13 +21,13 @@ public final class Constants {
   }
 
   public static final class CANConstants{
-    public static final int FRONT_LEFT_MOTOR = 2;
-    public static final int BACK_LEFT_MOTOR = 4;
-    public static final int FRONT_RIGHT_MOTOR = 1;
-    public static final int BACK_RIGHT_MOTOR = 3;
+    public static final int FRONT_LEFT_MOTOR = 30;
+    public static final int BACK_LEFT_MOTOR = 49;
+    public static final int FRONT_RIGHT_MOTOR = 60;
+    public static final int BACK_RIGHT_MOTOR = 55;
 
-    public static final int SHOOTER_LEFT_MOTOR = 6;
-    public static final int SHOOTER_RIGHT_MOTOR = 5;
+    public static final int SHOOTER_LEFT_MOTOR = 62;
+    public static final int SHOOTER_RIGHT_MOTOR = 61;
   }
 }
 
